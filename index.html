@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C NAIZO RADIO | Music, News & Entertainment</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#090909;color:#fff;
+}
+header{
+ background:#111;padding:18px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #b68b35;
+}
+.logo{font-size:22px;font-weight:bold;color:#e5b84b}
+.logo span{color:#fff}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{
+ text-align:center;padding:75px 20px;
+ background:linear-gradient(135deg,#17120b,#050505);
+}
+.hero h1{font-size:36px;color:#e5b84b;margin-bottom:12px}
+.hero p{color:#ddd;line-height:1.7}
+.live{
+ display:inline-block;margin-top:25px;
+ background:#c52222;color:white;
+ padding:15px 28px;border-radius:30px;
+ text-decoration:none;font-weight:bold;
+}
+.live:hover{background:#ed3333}
+section{padding:45px 6%}
+h2{color:#e5b84b;margin-bottom:22px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:#171717;padding:22px;
+ border:1px solid #302719;border-radius:12px;
+}
+.card h3{margin-bottom:10px;color:#fff}
+.card p{color:#bbb;line-height:1.6;font-size:14px}
+footer{
+ text-align:center;background:#111;
+ padding:25px;color:#aaa;font-size:13px;
+ border-top:1px solid #b68b35;
+}
+@media(max-width:600px){
+ header{flex-direction:column;gap:15px}
+ nav a{margin:0 7px}
+ .hero h1{font-size:29px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">C NAIZO <span>RADIO</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#vipindi">Vipindi</a>
+  <a href="#watangazaji">Watangazaji</a>
+  <a href="#habari">Habari</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>C NAIZO RADIO</h1>
+ <p>Music • News • Entertainment • More</p>
+ <p>Sauti inayounganisha watu.</p>
+ <a class="live" href="#live">▶ LISTEN LIVE</a>
+</div>
+
+<section id="live">
+ <h2>ON AIR</h2>
+ <div class="card">
+  <h3>🎙 C NAIZO RADIO LIVE</h3>
+  <p>Karibu usikilize matangazo yetu mubashara.</p>
+  <p>Radio streaming itaunganishwa hapa.</p>
+ </div>
+</section>
+
+<section id="vipindi">
+ <h2>VIPINDI VYETU</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>Morning Show</h3>
+   <p>Habari, muziki na burudani za asubuhi.</p>
+  </div>
+  <div class="card">
+   <h3>Drive Time</h3>
+   <p>Muziki na burudani wakati wa jioni.</p>
+  </div>
+  <div class="card">
+   <h3>Night Vibes</h3>
+   <p>Muziki na burudani za usiku.</p>
+  </div>
+ </div>
+</section>
+
+<section id="watangazaji">
+ <h2>WATANGAZAJI</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>Presenter 01</h3>
+   <p>Mtangazaji wa C NAIZO RADIO.</p>
+  </div>
+  <div class="card">
+   <h3>Presenter 02</h3>
+   <p>Mtangazaji wa C NAIZO RADIO.</p>
+  </div>
+ </div>
+</section>
+
+<section id="habari">
+ <h2>HABARI NA BURUDANI</h2>
+ <div class="card">
+  <h3>Karibu C NAIZO RADIO</h3>
+  <p>Hapa tutaweka habari, taarifa za burudani na matukio mbalimbali.</p>
+ </div>
+</section>
+
+<footer>
+ <p>© 2027 C NAIZO RADIO. All Rights Reserved.</p>
+ <p>Music • News • Entertainment • More</p>
+</footer>
+
+</body>
+</html>
