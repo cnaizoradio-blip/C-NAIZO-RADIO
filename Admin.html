@@ -4,331 +4,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C NAIZO RADIO | Admin Dashboard</title>
-
+<title>C NAIZO RADIO | Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,sans-serif;
- background:#080808;
- color:#fff;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-
-.container{
- width:100%;
- max-width:460px;
- background:#151515;
- border:1px solid #b68b35;
- border-radius:16px;
- padding:28px 22px;
- box-shadow:0 10px 35px #000;
-}
-
-h1{
- color:#e5b84b;
- text-align:center;
- font-size:27px;
- margin-bottom:8px;
-}
-
-.subtitle{
- color:#aaa;
- text-align:center;
- margin-bottom:25px;
-}
-
-label{
- display:block;
- margin:16px 0 8px;
- color:#ddd;
-}
-
-input{
- width:100%;
- padding:15px;
- border-radius:8px;
- border:1px solid #555;
- background:#080808;
- color:white;
- font-size:16px;
- outline:none;
-}
-
-input:focus{border-color:#e5b84b}
-
-button{
- width:100%;
- padding:15px;
- margin-top:20px;
- border:0;
- border-radius:8px;
- background:#b68b35;
- color:#080808;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:disabled{opacity:.6}
-
-#message{
- text-align:center;
- color:#e5b84b;
- line-height:1.6;
- margin-top:17px;
- overflow-wrap:anywhere;
-}
-
+body{font-family:Arial;background:#080808;color:white;min-height:100vh;padding:20px}
+.container{max-width:650px;margin:30px auto;background:#151515;border:1px solid #b68b35;border-radius:15px;padding:25px}
+h1,h2{color:#e5b84b;text-align:center;margin-bottom:15px}
+.subtitle,.admin-email{text-align:center;color:#aaa;margin-bottom:20px}
+label{display:block;margin:15px 0 8px}
+input{width:100%;padding:13px;background:#080808;border:1px solid #555;border-radius:7px;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:7px;background:#b68b35;color:#080808;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+#message{color:#e5b84b;text-align:center;margin-top:15px;line-height:1.5;overflow-wrap:anywhere}
 .dashboard{display:none}
-
-.dashboard h2{
- color:#e5b84b;
- margin:22px 0 15px;
- text-align:center;
-}
-
-.admin-email{
- color:#ccc;
- text-align:center;
- margin-bottom:20px;
- overflow-wrap:anywhere;
-}
-
-.item{
- background:#222;
- border:1px solid #333;
- padding:18px;
- border-radius:9px;
- margin-top:12px;
-}
-
-.item strong{
- color:#e5b84b;
-}
-
-.logout{
- background:#a82020;
- color:white;
-}
-
-.back{
- display:block;
- text-align:center;
- color:#e5b84b;
- margin-top:22px;
- text-decoration:none;
-}
+.item{background:#222;border:1px solid #45351b;border-radius:9px;padding:17px;margin-top:13px}
+.item strong{color:#e5b84b}
+.song{background:#202020;border:1px solid #444;border-radius:8px;padding:14px;margin-top:12px}
+.song p{color:#ccc;margin:5px 0}
+.song audio{width:100%;margin-top:10px}
+.logout{background:#a82020;color:white}
+.back{display:block;text-align:center;color:#e5b84b;margin-top:22px;text-decoration:none}
+.small{font-size:13px;color:#aaa;line-height:1.6;margin-top:10px}
 </style>
 </head>
-
 <body>
-
 <div class="container">
 
 <div id="login">
-
 <h1>C NAIZO RADIO</h1>
 <p class="subtitle">ADMIN LOGIN</p>
-
 <label>Email ya Admin</label>
-<input
- id="email"
- type="email"
- placeholder="Ingiza email yako"
- autocomplete="username"
->
-
+<input id="email" type="email" autocomplete="username">
 <label>Password</label>
-<input
- id="password"
- type="password"
- placeholder="Ingiza password yako"
- autocomplete="current-password"
->
-
+<input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" onclick="login()">INGIA</button>
-
 <p id="message"></p>
-
 </div>
 
 <div id="dashboard" class="dashboard">
-
 <h1>C NAIZO RADIO</h1>
-
 <h2>ADMIN DASHBOARD</h2>
-
-<p class="admin-email">
-Karibu, <span id="adminEmail"></span>
-</p>
+<p class="admin-email">Karibu, <span id="adminEmail"></span></p>
 
 <div class="item">
-<strong>Vipindi</strong>
-<p>Usimamizi wa vipindi vya redio.</p>
-</div>
+<strong>MUSIC LIBRARY</strong>
+<p class="small">Pakia nyimbo ambazo una haki au ruhusa ya kuzirusha kwenye radio.</p>
 
-<div class="item">
-<strong>Watangazaji</strong>
-<p>Usimamizi wa akaunti za watangazaji.</p>
-</div>
+<label>Jina la wimbo</label>
+<input id="songTitle" type="text" placeholder="Mfano: Wimbo Mpya">
 
-<div class="item">
-<strong>Matangazo</strong>
-<p>Usimamizi wa matangazo ya redio.</p>
-</div>
+<label>Jina la msanii</label>
+<input id="songArtist" type="text" placeholder="Mfano: Msanii">
 
-<div class="item">
-<strong>Radio Live</strong>
-<p>Udhibiti wa matangazo ya moja kwa moja.</p>
+<label>Chagua faili la sauti</label>
+<input id="songFile" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg">
+
+<button id="uploadBtn" onclick="uploadSong()">PAKIA WIMBO</button>
+<p id="uploadMessage"></p>
 </div>
 
 <div class="item">
-<strong>AutoDJ</strong>
-<p>Usimamizi wa muziki wa AutoDJ.</p>
+<strong>NYIMBO ZILIZOPO</strong>
+<button onclick="loadSongs()">SASISHA ORODHA</button>
+<div id="songList"></div>
 </div>
 
-<button class="logout" onclick="logout()">
-TOKA KWENYE AKAUNTI
-</button>
+<div class="item"><strong>Vipindi</strong><p class="small">Usimamizi wa vipindi vya redio utaongezwa baadaye.</p></div>
+<div class="item"><strong>Watangazaji</strong><p class="small">Usimamizi wa watangazaji utaongezwa baadaye.</p></div>
+<div class="item"><strong>Matangazo</strong><p class="small">Usimamizi wa matangazo utaongezwa baadaye.</p></div>
+<div class="item"><strong>Radio Live / AutoDJ</strong><p class="small">Uunganishaji wa server ya radio utafanyika baadaye.</p></div>
 
+<button class="logout" onclick="logout()">TOKA KWENYE AKAUNTI</button>
 </div>
 
-<a class="back" href="index.html">
-Rudi kwenye tovuti
-</a>
-
+<a class="back" href="index.html">Rudi kwenye tovuti</a>
 </div>
 
 <script>
+const SUPABASE_URL = "https://zpggppdhngncklwmbrhn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_jfdonYtaWeaDVz8l9tbrNQ_vTYLsDkk";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-// SUPABASE CONNECTION
-const SUPABASE_URL =
-"https://zpggppdhngncklwmbrhn.supabase.co";
-
-const SUPABASE_ANON_KEY =
-"sb_publishable_jfdonYtaWeaDVz8l9tbrNQ_vTYLsDkk";
-
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
-);
-
-// ADMIN LOGIN
 async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ const btn=document.getElementById("loginBtn");
 
- const email =
- document.getElementById("email").value.trim();
-
- const password =
- document.getElementById("password").value;
-
- const message =
- document.getElementById("message");
-
- const btn =
- document.getElementById("loginBtn");
-
- if(!email || !password){
-  message.textContent =
-  "Tafadhali jaza email na password.";
-  return;
- }
-
- btn.disabled = true;
- message.textContent = "Inathibitisha akaunti...";
+ if(!email||!password){message.textContent="Jaza email na password.";return}
+ btn.disabled=true;
+ message.textContent="Inathibitisha akaunti...";
 
  try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error) throw error;
 
-  const {data,error} =
-  await db.auth.signInWithPassword({
-   email:email,
-   password:password
-  });
+  const user=data.user;
+  const {data:admin,error:adminError}=await db.from("radio_admins")
+   .select("role").eq("id",user.id).maybeSingle();
 
-  if(error){
-   message.textContent =
-   "Kuingia kumeshindikana: " + error.message;
-
-   btn.disabled = false;
-   return;
-  }
-
-  const user = data.user;
-
-  if(!user){
-   message.textContent =
-   "Akaunti haijathibitishwa.";
-
-   btn.disabled = false;
-   return;
-  }
-
-  // VERIFY ADMIN PERMISSION
-  const {data:admin,error:adminError} =
-  await db
-   .from("radio_admins")
-   .select("role")
-   .eq("id",user.id)
-   .maybeSingle();
-
-  if(adminError){
+  if(adminError) throw new Error("Tatizo la ruhusa: "+adminError.message);
+  if(!admin||admin.role!=="admin"){
    await db.auth.signOut();
-
-   message.textContent =
-   "Tatizo la ruhusa: " + adminError.message;
-
-   btn.disabled = false;
-   return;
+   throw new Error("Akaunti hii haina ruhusa ya Admin.");
   }
 
-  if(!admin || admin.role !== "admin"){
-   await db.auth.signOut();
-
-   message.textContent =
-   "Akaunti hii haina ruhusa ya Admin.";
-
-   btn.disabled = false;
-   return;
-  }
-
-  // OPEN DASHBOARD
-  document.getElementById("adminEmail").textContent =
-  user.email;
-
-  document.getElementById("login").style.display =
-  "none";
-
-  document.getElementById("dashboard").style.display =
-  "block";
+  document.getElementById("adminEmail").textContent=user.email;
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  await loadSongs();
 
  }catch(error){
-
-  message.textContent =
-  "Tatizo la muunganisho: " + error.message;
-
-  btn.disabled = false;
+  message.textContent="Kuingia kumeshindikana: "+error.message;
+  btn.disabled=false;
  }
-
 }
 
-// ADMIN LOGOUT
+async function uploadSong(){
+ const title=document.getElementById("songTitle").value.trim();
+ const artist=document.getElementById("songArtist").value.trim();
+ const file=document.getElementById("songFile").files[0];
+ const msg=document.getElementById("uploadMessage");
+ const btn=document.getElementById("uploadBtn");
+
+ if(!title||!file){msg.textContent="Weka jina la wimbo na chagua faili.";return}
+ if(!file.type.startsWith("audio/")){msg.textContent="Chagua faili la sauti.";return}
+
+ btn.disabled=true;
+ msg.textContent="Inapakia wimbo...";
+
+ try{
+  const {data:{user},error:authError}=await db.auth.getUser();
+  if(authError||!user) throw new Error("Tafadhali ingia tena.");
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=user.id+"/"+Date.now()+"_"+safeName;
+
+  const {error:uploadError}=await db.storage.from("radio_music")
+   .upload(path,file,{contentType:file.type,upsert:false});
+
+  if(uploadError) throw uploadError;
+
+  const {error:dbError}=await db.from("radio_music").insert({
+   title:title,
+   artist:artist||null,
+   file_path:path
+  });
+
+  if(dbError){
+   await db.storage.from("radio_music").remove([path]);
+   throw dbError;
+  }
+
+  msg.textContent="Wimbo umepakiwa kikamilifu!";
+  document.getElementById("songTitle").value="";
+  document.getElementById("songArtist").value="";
+  document.getElementById("songFile").value="";
+  await loadSongs();
+
+ }catch(error){
+  msg.textContent="Imeshindikana kupakia: "+error.message;
+ }
+ btn.disabled=false;
+}
+
+async function loadSongs(){
+ const list=document.getElementById("songList");
+ list.innerHTML="<p class='small'>Inatafuta nyimbo...</p>";
+
+ try{
+  const {data:songs,error}=await db.from("radio_music")
+   .select("id,title,artist,file_path,created_at")
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+  if(!songs||songs.length===0){
+   list.innerHTML="<p class='small'>Bado hakuna nyimbo zilizopakiwa.</p>";
+   return;
+  }
+
+  list.innerHTML="";
+  for(const song of songs){
+   const {data:audio,error:audioError}=await db.storage
+    .from("radio_music").createSignedUrl(song.file_path,3600);
+
+   const div=document.createElement("div");
+   div.className="song";
+
+   const title=document.createElement("strong");
+   title.textContent=song.title;
+   const artist=document.createElement("p");
+   artist.textContent="Msanii: "+(song.artist||"Hajatajwa");
+   div.append(title,artist);
+
+   if(!audioError&&audio){
+    const player=document.createElement("audio");
+    player.controls=true;
+    player.preload="none";
+    player.src=audio.signedUrl;
+    div.appendChild(player);
+   }else{
+    const errorText=document.createElement("p");
+    errorText.textContent="Kiungo cha kusikiliza hakijapatikana.";
+    div.appendChild(errorText);
+   }
+   list.appendChild(div);
+  }
+ }catch(error){
+  list.textContent="Tatizo la kuonyesha nyimbo: "+error.message;
+ }
+}
+
 async function logout(){
-
  await db.auth.signOut();
-
  location.reload();
-
 }
-
 </script>
-
 </body>
 </html>
