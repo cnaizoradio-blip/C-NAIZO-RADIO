@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -7,25 +6,45 @@
 <title>C NAIZO RADIO</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{background:#17130a;padding:20px;text-align:center;border-bottom:2px solid #c99b32}
-.logo{width:125px;height:125px;object-fit:contain}
-header h1{color:#e6b94e;margin:8px 0}
-nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:15px;background:#111}
-nav a{color:#e6b94e;text-decoration:none}
-main{max-width:850px;margin:auto;padding:20px}
-h2{color:#e6b94e}
-.hero{text-align:center;padding:35px 10px;background:#17130a;border-radius:12px}
-.song,.formbox{background:#191919;padding:15px;margin:12px 0;border:1px solid #57431c;border-radius:10px}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#071321;color:#edf7ff;font-family:Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#071321,#102b46,#07506a);padding:25px 15px;text-align:center;border-bottom:2px solid #21d4e8;box-shadow:0 8px 28px #0008}
+.logo{width:190px;height:190px;max-width:65vw;object-fit:contain;filter:drop-shadow(0 0 16px #20d8f0aa)}
+header h1{color:white;margin:8px 0;letter-spacing:2px;text-shadow:0 0 15px #26d9f0aa}
+header p{color:#9eeefa;margin:4px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 8px;background:#091b2c;border-bottom:1px solid #1baac2}
+nav a{color:#dffaff;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 11px;border-radius:22px}
+nav a:hover{background:#0b5267;box-shadow:0 0 12px #20d8f066}
+main{max-width:1000px;margin:auto;padding:20px 15px}
+section{margin:23px 0;padding:24px;background:linear-gradient(145deg,#10263b,#0a1b2c);border:1px solid #17617a;border-radius:17px;box-shadow:0 10px 28px #0005;scroll-margin-top:90px}
+h2{color:#69e8f5;margin-top:0}
+p{color:#c9dce9}
+.hero{text-align:center;padding:45px 15px;background:radial-gradient(ellipse at top,#14506a,#10263b 60%,#091827);border:1px solid #27cce2;box-shadow:0 0 26px #12c6e533}
+.hero h2{font-size:clamp(25px,5vw,36px);color:white;text-shadow:0 0 14px #31d8ef88}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.action{display:inline-block;background:linear-gradient(135deg,#32e0ed,#0a9bb8);color:#041722;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:28px}
+.action.secondary{background:transparent;color:#a7f5ff;border:1px solid #31d8e8}
+.song,.formbox,.info-card{background:#0a1928;padding:16px;margin:13px 0;border:1px solid #1b7089;border-radius:13px}
+.song h3,.info-card h3{color:white;margin-top:0}
 audio{width:100%;margin-top:12px}
-input,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#080808;color:white;border:1px solid #777;border-radius:6px}
-button{background:#d6a638;color:#111;border:0;padding:12px 20px;border-radius:6px;font-weight:bold}
-footer{text-align:center;padding:25px;color:#aaa}
-#formMessage{color:#e6b94e}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#071321;color:white;border:1px solid #31758b;border-radius:9px;font:inherit}
+input:focus,textarea:focus{outline:2px solid #26cfe2}
+button{background:linear-gradient(135deg,#4ce6ef,#119bb8);color:#041722;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+#formMessage{color:#7ff0fa}
+footer{text-align:center;padding:28px 15px;color:#9bb4c5;border-top:1px solid #16445b;background:#06111d}
+@media(max-width:600px){
+.logo{width:165px;height:165px}
+nav{gap:4px;padding:9px 5px}
+nav a{font-size:12px;padding:7px 9px}
+main{padding:13px 10px}
+section{padding:19px 14px;margin:17px 0}
+}
 </style>
 </head>
 <body>
+
 <header>
 <img class="logo" src="file_00000000fab09211bd09bc220b192bfa.png" alt="C NAIZO RADIO Logo">
 <h1>C NAIZO RADIO</h1>
@@ -33,10 +52,11 @@ footer{text-align:center;padding:25px;color:#aaa}
 </header>
 
 <nav>
-<a href="#home">Home</a>
-<a href="#listen">Listen Live</a>
-<a href="#music">Music</a>
+<a href="#home">Mwanzo</a>
+<a href="#listen">Radio Live</a>
+<a href="#music">Muziki</a>
 <a href="#vipindi">Vipindi</a>
+<a href="#watangazaji">Watangazaji</a>
 <a href="#habari">Habari</a>
 <a href="#matangazo">Matangazo</a>
 </nav>
@@ -44,34 +64,51 @@ footer{text-align:center;padding:25px;color:#aaa}
 <main>
 <section class="hero" id="home">
 <h2>Music • News • Entertainment • More</h2>
-<p>Karibu C NAIZO RADIO</p>
+<p>Karibu C NAIZO RADIO — burudani, habari na muziki sehemu moja.</p>
+<div class="hero-actions">
+<a class="action" href="#music">SIKILIZA MUZIKI</a>
+<a class="action secondary" href="#matangazo">TANGAZA NASI</a>
+</div>
 </section>
 
 <section id="listen">
-<h2>Listen Live</h2>
-<p>Matangazo ya moja kwa moja yataunganishwa hapa.</p>
+<h2>Radio Live</h2>
+<p>Karibu kusikiliza C NAIZO RADIO. Matangazo ya moja kwa moja yataanza baada ya kuunganishwa kwa mfumo wa radio stream.</p>
 </section>
 
 <section id="music">
-<h2>Nyimbo Zetu</h2>
-<p>Sikiliza nyimbo zilizowekwa na Admin.</p>
+<h2>Muziki Wetu</h2>
+<p>Sikiliza nyimbo zilizowekwa na timu ya C NAIZO RADIO.</p>
 <div id="musicList">Inapakia nyimbo...</div>
 </section>
 
 <section id="vipindi">
-<h2>Vipindi</h2>
-<p>Vipindi vyetu vitatangazwa hapa.</p>
+<h2>Vipindi Vyetu</h2>
+<div class="info-grid">
+<div class="info-card">
+<h3>Vipindi vya Radio</h3>
+<p>Ratiba na maelezo ya vipindi vitawekwa hapa.</p>
+</div>
+<div class="info-card">
+<h3>Burudani</h3>
+<p>Burudani na maudhui maalum yatapatikana hapa.</p>
+</div>
+</div>
+</section>
+
+<section id="watangazaji">
+<h2>Watangazaji</h2>
+<p>Watangazaji wa C NAIZO RADIO na vipindi vyao watajitambulisha hapa.</p>
 </section>
 
 <section id="habari">
 <h2>Habari na Burudani</h2>
-<p>Habari zitawekwa hapa.</p>
+<p>Habari na taarifa mbalimbali zitawekwa hapa.</p>
 </section>
 
 <section id="matangazo">
 <h2>Tangaza Nasi</h2>
-<p>Jaza taarifa zako ili kuomba nafasi ya kutangaza kupitia C NAIZO RADIO.</p>
-
+<p>Jaza taarifa zako kuomba nafasi ya kutangaza kupitia C NAIZO RADIO.</p>
 <div class="formbox">
 <form id="adForm">
 <label>Jina lako</label>
@@ -93,7 +130,7 @@ footer{text-align:center;padding:25px;color:#aaa}
 </section>
 </main>
 
-<footer>© 2027 C NAIZO RADIO</footer>
+<footer>© 2027 C NAIZO RADIO · Sauti inayounganisha watu.</footer>
 
 <script>
 const SUPABASE_URL="https://zpggppdhngncklwmbrhn.supabase.co";
