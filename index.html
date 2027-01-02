@@ -3,44 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="C NAIZO RADIO — muziki, habari na burudani sehemu moja.">
 <title>C NAIZO RADIO</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:#071321;color:#edf7ff;font-family:Arial,sans-serif;line-height:1.6}
-header{background:linear-gradient(135deg,#071321,#102b46,#07506a);padding:25px 15px;text-align:center;border-bottom:2px solid #21d4e8;box-shadow:0 8px 28px #0008}
-.logo{width:190px;height:190px;max-width:65vw;object-fit:contain;filter:drop-shadow(0 0 16px #20d8f0aa)}
+body{margin:0;background:#071321;color:#edf7ff;font-family:Arial,sans-serif;line-height:1.65}
+header{background:radial-gradient(ellipse at top,#15506b,#102b46 55%,#071321);padding:25px 15px 30px;text-align:center;border-bottom:2px solid #21d4e8;box-shadow:0 8px 28px #0008}
+.logo{width:190px;height:190px;max-width:65vw;object-fit:contain;filter:drop-shadow(0 0 18px #20d8f0aa)}
 header h1{color:white;margin:8px 0;letter-spacing:2px;text-shadow:0 0 15px #26d9f0aa}
 header p{color:#9eeefa;margin:4px}
-nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 8px;background:#091b2c;border-bottom:1px solid #1baac2}
-nav a{color:#dffaff;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 11px;border-radius:22px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 8px;background:#091b2cf2;backdrop-filter:blur(12px);border-bottom:1px solid #1baac2}
+nav a{color:#dffaff;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 11px;border-radius:22px;transition:.2s}
 nav a:hover{background:#0b5267;box-shadow:0 0 12px #20d8f066}
 main{max-width:1000px;margin:auto;padding:20px 15px}
-section{margin:23px 0;padding:24px;background:linear-gradient(145deg,#10263b,#0a1b2c);border:1px solid #17617a;border-radius:17px;box-shadow:0 10px 28px #0005;scroll-margin-top:90px}
+section{margin:23px 0;padding:24px;background:linear-gradient(145deg,#10263b,#0a1b2c);border:1px solid #17617a;border-radius:18px;box-shadow:0 10px 28px #0005;scroll-margin-top:90px}
 h2{color:#69e8f5;margin-top:0}
 p{color:#c9dce9}
-.hero{text-align:center;padding:45px 15px;background:radial-gradient(ellipse at top,#14506a,#10263b 60%,#091827);border:1px solid #27cce2;box-shadow:0 0 26px #12c6e533}
-.hero h2{font-size:clamp(25px,5vw,36px);color:white;text-shadow:0 0 14px #31d8ef88}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-.action{display:inline-block;background:linear-gradient(135deg,#32e0ed,#0a9bb8);color:#041722;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:28px}
+.hero{text-align:center;padding:48px 16px;background:radial-gradient(ellipse at top,#145a75,#10263b 60%,#091827);border:1px solid #27cce2;box-shadow:0 0 28px #12c6e533}
+.hero h2{font-size:clamp(25px,5vw,38px);color:white;text-shadow:0 0 14px #31d8ef88}
+.hero-actions,.share-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.action,.share-btn{display:inline-block;background:linear-gradient(135deg,#32e0ed,#0a9bb8);color:#041722;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:28px;border:0;cursor:pointer}
 .action.secondary{background:transparent;color:#a7f5ff;border:1px solid #31d8e8}
+.share-btn.whatsapp{background:linear-gradient(135deg,#62ef9b,#16a765)}
+.share-btn.facebook{background:linear-gradient(135deg,#8cbaff,#3478dc);color:#071321}
 .ad-banner{padding:12px;text-align:center;background:linear-gradient(145deg,#10263b,#071321);border:1px solid #21d4e8;border-radius:17px;box-shadow:0 0 22px #20d8f044;overflow:hidden}
 .ad-banner img{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:11px}
 .ad-banner p{margin:5px 0 10px;color:#8deefa;font-weight:bold}
-.song,.formbox,.info-card{background:#0a1928;padding:16px;margin:13px 0;border:1px solid #1b7089;border-radius:13px}
-.song h3,.info-card h3{color:white;margin-top:0}
-audio{width:100%;margin-top:12px}
-.now-playing{background:linear-gradient(135deg,#07384c,#102b46);border:1px solid #26d9ef;border-radius:14px;padding:20px;text-align:center;box-shadow:0 0 20px #20d8f044}
+.song,.formbox,.info-card{background:linear-gradient(145deg,#0c2032,#081522);padding:17px;margin:13px 0;border:1px solid #1b7089;border-radius:14px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.song:hover,.info-card:hover{border-color:#35d8e9;box-shadow:0 0 18px #20d8f022;transform:translateY(-2px)}
+.song h3,.info-card h3{color:white;margin:0 0 3px}
+.song p{margin:3px 0}
+audio{display:block;width:100%;margin-top:13px;accent-color:#25cde2}
+.now-playing{background:linear-gradient(135deg,#07384c,#102b46);border:1px solid #26d9ef;border-radius:16px;padding:22px;text-align:center;box-shadow:0 0 22px #20d8f044}
 .now-playing .live-label{color:#6ef2ff;font-weight:bold;letter-spacing:2px;font-size:13px}
-.now-playing h3{color:white;font-size:22px;margin:8px 0}
+.now-playing h3{color:white;font-size:clamp(20px,4vw,26px);margin:8px 0}
 .now-playing p{margin:4px 0}
+.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#48ed9a;box-shadow:0 0 10px #48ed9a;margin-right:7px}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 input,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#071321;color:white;border:1px solid #31758b;border-radius:9px;font:inherit}
 input:focus,textarea:focus{outline:2px solid #26cfe2}
-button{background:linear-gradient(135deg,#4ce6ef,#119bb8);color:#041722;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
+button{background:linear-gradient(135deg,#4ce6ef,#119bb8);color:#041722;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 #formMessage{color:#7ff0fa}
+#musicSearch{margin:12px 0 4px}
+.empty{padding:15px;color:#a9c4d5;text-align:center}
 footer{text-align:center;padding:28px 15px;color:#9bb4c5;border-top:1px solid #16445b;background:#06111d}
 @media(max-width:600px){
 .logo{width:165px;height:165px}
@@ -48,6 +57,8 @@ nav{gap:4px;padding:9px 5px}
 nav a{font-size:12px;padding:7px 9px}
 main{padding:13px 10px}
 section{padding:19px 14px;margin:17px 0}
+.hero{padding:35px 13px}
+.action,.share-btn{padding:11px 15px;font-size:13px}
 }
 </style>
 </head>
@@ -64,6 +75,7 @@ section{padding:19px 14px;margin:17px 0}
 <a href="#home">Mwanzo</a>
 <a href="#listen">Radio Live</a>
 <a href="#music">Muziki</a>
+<a href="#share">Shiriki</a>
 <a href="#vipindi">Vipindi</a>
 <a href="#watangazaji">Watangazaji</a>
 <a href="#habari">Habari</a>
@@ -89,7 +101,7 @@ section{padding:19px 14px;margin:17px 0}
 <section id="listen">
 <h2>Radio Live</h2>
 <div class="now-playing">
-<div class="live-label">♫ INASIKILIZWA SASA</div>
+<div class="live-label"><span class="pulse"></span>INASIKILIZWA SASA</div>
 <h3 id="nowTitle">Karibu C NAIZO RADIO</h3>
 <p id="nowArtist">Chagua wimbo kwenye sehemu ya Muziki.</p>
 <p id="nowStatus">Tayari kusikiliza</p>
@@ -100,7 +112,19 @@ section{padding:19px 14px;margin:17px 0}
 <section id="music">
 <h2>Muziki Wetu</h2>
 <p>Sikiliza nyimbo zilizowekwa na timu ya C NAIZO RADIO.</p>
+<input id="musicSearch" type="search" placeholder="Tafuta jina la wimbo au msanii..." aria-label="Tafuta muziki">
 <div id="musicList">Inapakia nyimbo...</div>
+</section>
+
+<section id="share">
+<h2>Shiriki C NAIZO RADIO</h2>
+<p>Waalike marafiki na familia wasikilize C NAIZO RADIO.</p>
+<div class="share-actions">
+<a class="share-btn whatsapp" id="whatsappShare" target="_blank" rel="noopener">Shiriki WhatsApp</a>
+<a class="share-btn facebook" id="facebookShare" target="_blank" rel="noopener">Shiriki Facebook</a>
+<button type="button" id="copyShare">Nakili link</button>
+</div>
+<p id="shareMessage" aria-live="polite"></p>
 </section>
 
 <section id="vipindi">
@@ -132,16 +156,20 @@ section{padding:19px 14px;margin:17px 0}
 <p>Jaza taarifa zako kuomba nafasi ya kutangaza kupitia C NAIZO RADIO.</p>
 <div class="formbox">
 <form id="adForm">
-<label>Jina lako</label>
+<label for="adName">Jina lako</label>
 <input id="adName" required placeholder="Andika jina lako">
-<label>Namba ya simu</label>
+
+<label for="adPhone">Namba ya simu</label>
 <input id="adPhone" type="tel" required placeholder="Namba ya simu">
-<label>Jina la biashara (si lazima)</label>
+
+<label for="adBusiness">Jina la biashara (si lazima)</label>
 <input id="adBusiness" placeholder="Jina la biashara">
-<label>Eleza tangazo lako</label>
+
+<label for="adDescription">Eleza tangazo lako</label>
 <textarea id="adDescription" required rows="4" placeholder="Unataka kutangaza nini?"></textarea>
+
 <button id="adButton" type="submit">TUMA OMBI LA TANGAZO</button>
-<p id="formMessage"></p>
+<p id="formMessage" aria-live="polite"></p>
 </form>
 </div>
 </section>
@@ -155,17 +183,74 @@ section{padding:19px 14px;margin:17px 0}
 <script>
 const SUPABASE_URL="https://zpggppdhngncklwmbrhn.supabase.co";
 const SUPABASE_KEY="sb_publishable_jfdonYtaWeaDVz8l9tbrNQ_vTYLsDkk";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const nowTitle=document.getElementById("nowTitle");
 const nowArtist=document.getElementById("nowArtist");
 const nowStatus=document.getElementById("nowStatus");
+let allSongs=[];
 
 function showNowPlaying(song,status){
 nowTitle.textContent=song.title||"Wimbo";
 nowArtist.textContent=song.artist||"C NAIZO RADIO";
 nowStatus.textContent=status;
+}
+
+function renderSongs(songs){
+const list=document.getElementById("musicList");
+list.innerHTML="";
+
+if(!songs.length){
+list.innerHTML='<div class="empty">Hakuna wimbo unaolingana na utafutaji.</div>';
+return;
+}
+
+songs.forEach(song=>{
+const item=document.createElement("div");
+item.className="song";
+
+const title=document.createElement("h3");
+title.textContent=song.title||"Wimbo";
+
+const artist=document.createElement("p");
+artist.textContent=song.artist||"C NAIZO RADIO";
+
+item.append(title,artist);
+
+if(song.audioUrl){
+const audio=document.createElement("audio");
+audio.controls=true;
+audio.preload="none";
+audio.src=song.audioUrl;
+
+audio.addEventListener("play",()=>{
+document.querySelectorAll("#musicList audio").forEach(other=>{
+if(other!==audio)other.pause();
+});
+showNowPlaying(song,"Inacheza sasa");
+});
+
+audio.addEventListener("pause",()=>{
+if(!audio.ended && nowTitle.textContent===(song.title||"Wimbo")){
+nowStatus.textContent="Imesitishwa";
+}
+});
+
+audio.addEventListener("ended",()=>{
+if(nowTitle.textContent===(song.title||"Wimbo")){
+nowStatus.textContent="Wimbo umemalizika";
+}
+});
+
+item.appendChild(audio);
+}else{
+const note=document.createElement("p");
+note.textContent="Wimbo haupatikani kwa sasa.";
+item.appendChild(note);
+}
+
+list.appendChild(item);
+});
 }
 
 async function loadMusic(){
@@ -178,6 +263,7 @@ const {data,error}=await db
 
 if(error){
 list.textContent="Imeshindikana kupakia nyimbo.";
+console.error(error);
 return;
 }
 
@@ -186,57 +272,45 @@ list.textContent="Hakuna nyimbo kwa sasa.";
 return;
 }
 
-list.innerHTML="";
-
-for(const song of data){
-const {data:file}=await db.storage
+const prepared=await Promise.all(data.map(async song=>{
+const {data:file,error:fileError}=await db.storage
 .from("radio-music")
 .createSignedUrl(song.file_path,3600);
 
-const item=document.createElement("div");
-item.className="song";
+return {...song,audioUrl:fileError?null:file?.signedUrl};
+}));
 
-const title=document.createElement("h3");
-title.textContent=song.title||"Wimbo";
-
-const artist=document.createElement("p");
-artist.textContent=song.artist||"C NAIZO RADIO";
-
-item.append(title,artist);
-
-if(file?.signedUrl){
-const audio=document.createElement("audio");
-audio.controls=true;
-audio.preload="none";
-audio.src=file.signedUrl;
-
-audio.addEventListener("play",()=>{
-document.querySelectorAll("#musicList audio").forEach(other=>{
-if(other!==audio) other.pause();
-});
-showNowPlaying(song,"Inacheza sasa");
-});
-
-audio.addEventListener("pause",()=>{
-if(!audio.ended && !audio.paused===false){
-nowStatus.textContent="Imesitishwa";
-}
-});
-
-audio.addEventListener("ended",()=>{
-nowStatus.textContent="Wimbo umemalizika";
-});
-
-item.appendChild(audio);
-}else{
-const note=document.createElement("p");
-note.textContent="Wimbo haupatikani kwa sasa.";
-item.appendChild(note);
+allSongs=prepared;
+renderSongs(allSongs);
 }
 
-list.appendChild(item);
+document.getElementById("musicSearch").addEventListener("input",e=>{
+const q=e.target.value.trim().toLowerCase();
+renderSongs(allSongs.filter(song=>
+(song.title||"").toLowerCase().includes(q)||
+(song.artist||"").toLowerCase().includes(q)
+));
+});
+
+const radioUrl="https://cnaizoradio-blip.github.io/C-NAIZO-RADIO/";
+const shareText="Sikiliza C NAIZO RADIO — Sauti inayounganisha watu.";
+
+document.getElementById("whatsappShare").href=
+"https://wa.me/?text="+encodeURIComponent(shareText+" "+radioUrl);
+
+document.getElementById("facebookShare").href=
+"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(radioUrl);
+
+document.getElementById("copyShare").addEventListener("click",async()=>{
+const msg=document.getElementById("shareMessage");
+
+try{
+await navigator.clipboard.writeText(radioUrl);
+msg.textContent="Link imenakiliwa. Sasa unaweza kuibandika popote.";
+}catch(e){
+msg.textContent="Nakili link hii: "+radioUrl;
 }
-}
+});
 
 document.getElementById("adForm").addEventListener("submit",async function(e){
 e.preventDefault();
@@ -247,6 +321,7 @@ const message=document.getElementById("formMessage");
 button.disabled=true;
 message.textContent="Inatuma ombi...";
 
+try{
 const {error}=await db
 .from("radio_ad_requests")
 .insert({
@@ -256,15 +331,17 @@ business_name:document.getElementById("adBusiness").value.trim()||null,
 ad_description:document.getElementById("adDescription").value.trim()
 });
 
-if(error){
-message.textContent="Ombi halijatumwa. Jaribu tena.";
-console.error(error);
-}else{
+if(error)throw error;
+
 message.textContent="Asante! Ombi lako limepokelewa.";
 this.reset();
-}
 
+}catch(error){
+message.textContent="Ombi halijatumwa. Jaribu tena.";
+console.error(error);
+}finally{
 button.disabled=false;
+}
 });
 
 loadMusic();
