@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071321">
+<meta name="description" content="C NAIZO RADIO — muziki, habari na burudani sehemu moja.">
 <title>C NAIZO RADIO</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -35,10 +36,12 @@ p{color:#c9dce9}
 .song h3,.info-card h3{color:white;margin:0 0 3px}
 .song p{margin:3px 0}
 audio{display:block;width:100%;margin-top:13px}
-.now-playing{background:linear-gradient(135deg,#07384c,#102b46);border:1px solid #26d9ef;border-radius:16px;padding:22px;text-align:center;box-shadow:0 0 22px #20d8f044}
+.now-playing{background:linear-gradient(135deg,#07384c,#102b46);border:1px solid #26d9ef;border-radius:16px;padding:22px;text-align:center;box-shadow:0 0 22px #20d8f044;margin-top:15px}
 .live-label{color:#6ef2ff;font-weight:bold;letter-spacing:2px;font-size:13px}
 .now-playing h3{color:white;font-size:clamp(20px,4vw,26px);margin:8px 0}
+.now-playing p{margin:4px 0}
 .pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#48ed9a;box-shadow:0 0 10px #48ed9a;margin-right:7px}
+.listener-number{font-size:35px!important;font-weight:bold;color:#70f2ff!important;margin:5px!important}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 input,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#071321;color:white;border:1px solid #31758b;border-radius:9px;font:inherit}
 button{background:linear-gradient(135deg,#4ce6ef,#119bb8);color:#041722;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
@@ -58,6 +61,7 @@ section{padding:19px 14px;margin:17px 0}
 </head>
 
 <body>
+
 <header>
 <img class="logo" src="file_00000000fab09211bd09bc220b192bfa.png" alt="C NAIZO RADIO Logo">
 <h1>C NAIZO RADIO</h1>
@@ -76,6 +80,7 @@ section{padding:19px 14px;margin:17px 0}
 </nav>
 
 <main>
+
 <section class="hero" id="home">
 <h2>Music • News • Entertainment • More</h2>
 <p>Karibu C NAIZO RADIO — burudani, habari na muziki sehemu moja.</p>
@@ -92,18 +97,25 @@ section{padding:19px 14px;margin:17px 0}
 
 <section id="listen">
 <h2>Radio Live</h2>
+
 <div class="now-playing">
 <div class="live-label"><span class="pulse"></span>INASIKILIZWA SASA</div>
 <h3 id="nowTitle">Karibu C NAIZO RADIO</h3>
 <p id="nowArtist">Chagua wimbo kwenye sehemu ya Muziki.</p>
 <p id="nowStatus">Tayari kusikiliza</p>
 </div>
+
+<div class="now-playing">
+<div class="live-label"><span class="pulse"></span>LIVE LISTENERS</div>
+<h3 class="listener-number" id="listenerCount">0</h3>
+<p>Wasikilizaji waliopo sasa</p>
+</div>
 </section>
 
 <section id="music">
 <h2>Muziki Wetu</h2>
-<p>Sikiliza nyimbo zetu. DJ AUTO itaendeleza wimbo unaofuata ukimaliza uliopo.</p>
-<input id="musicSearch" type="search" placeholder="Tafuta jina la wimbo au msanii...">
+<p>Sikiliza nyimbo zetu. DJ AUTO itaendeleza muziki na kurudia orodha ikifika mwisho.</p>
+<input id="musicSearch" type="search" placeholder="Tafuta jina la wimbo au msanii..." aria-label="Tafuta muziki">
 <div id="musicList">Inapakia nyimbo...</div>
 </section>
 
@@ -121,8 +133,14 @@ section{padding:19px 14px;margin:17px 0}
 <section id="vipindi">
 <h2>Vipindi Vyetu</h2>
 <div class="info-grid">
-<div class="info-card"><h3>Vipindi vya Radio</h3><p>Ratiba na maelezo ya vipindi vitawekwa hapa.</p></div>
-<div class="info-card"><h3>Burudani</h3><p>Burudani na maudhui maalum yatapatikana hapa.</p></div>
+<div class="info-card">
+<h3>Vipindi vya Radio</h3>
+<p>Ratiba na maelezo ya vipindi vitawekwa hapa.</p>
+</div>
+<div class="info-card">
+<h3>Burudani</h3>
+<p>Burudani na maudhui maalum yatapatikana hapa.</p>
+</div>
 </div>
 </section>
 
@@ -139,24 +157,32 @@ section{padding:19px 14px;margin:17px 0}
 <section id="matangazo">
 <h2>Tangaza Nasi</h2>
 <p>Jaza taarifa zako kuomba nafasi ya kutangaza kupitia C NAIZO RADIO.</p>
+
 <div class="formbox">
 <form id="adForm">
 <label for="adName">Jina lako</label>
 <input id="adName" required placeholder="Andika jina lako">
+
 <label for="adPhone">Namba ya simu</label>
 <input id="adPhone" type="tel" required placeholder="Namba ya simu">
+
 <label for="adBusiness">Jina la biashara (si lazima)</label>
 <input id="adBusiness" placeholder="Jina la biashara">
+
 <label for="adDescription">Eleza tangazo lako</label>
 <textarea id="adDescription" required rows="4" placeholder="Unataka kutangaza nini?"></textarea>
+
 <button id="adButton" type="submit">TUMA OMBI LA TANGAZO</button>
 <p id="formMessage"></p>
 </form>
 </div>
 </section>
+
 </main>
 
-<footer>© 2027 C NAIZO RADIO · Sauti inayounganisha watu.</footer>
+<footer>
+© 2027 C NAIZO RADIO · Sauti inayounganisha watu.
+</footer>
 
 <script>
 const SUPABASE_URL="https://zpggppdhngncklwmbrhn.supabase.co";
@@ -172,33 +198,26 @@ let currentQueue=[];
 let currentIndex=-1;
 let autoDJ=true;
 
-function showNowPlaying(song,status){
-nowTitle.textContent=song.title||"Wimbo";
-nowArtist.textContent=song.artist||"C NAIZO RADIO";
-nowStatus.textContent=status;
-}
+/* DJ AUTO LOOP */
 
 function playNext(){
 if(!autoDJ)return;
 
 const players=[...document.querySelectorAll("#musicList audio")];
-let nextIndex=currentIndex+1;
 
-if(nextIndex>=currentQueue.length){
-nowStatus.textContent="Orodha ya nyimbo imeisha.";
+if(players.length===0){
+nowStatus.textContent="Hakuna nyimbo za kucheza.";
 return;
 }
 
-const nextSong=currentQueue[nextIndex];
+const nextIndex=(currentIndex+1)%players.length;
 const nextPlayer=players[nextIndex];
 
 if(nextPlayer){
 currentIndex=nextIndex;
 nextPlayer.play().catch(()=>{
-nowStatus.textContent="Bonyeza Play kuendelea na wimbo unaofuata.";
+nowStatus.textContent="Bonyeza Play kuendelea na muziki.";
 });
-}else if(nextSong){
-nowStatus.textContent="Wimbo unaofuata haupatikani.";
 }
 }
 
@@ -263,6 +282,14 @@ list.appendChild(item);
 });
 }
 
+function showNowPlaying(song,status){
+nowTitle.textContent=song.title||"Wimbo";
+nowArtist.textContent=song.artist||"C NAIZO RADIO";
+nowStatus.textContent=status;
+}
+
+/* PAKIA MUZIKI */
+
 async function loadMusic(){
 const list=document.getElementById("musicList");
 
@@ -294,13 +321,96 @@ allSongs=prepared;
 renderSongs(allSongs);
 }
 
+/* TAFUTA MUZIKI */
+
 document.getElementById("musicSearch").addEventListener("input",e=>{
 const q=e.target.value.trim().toLowerCase();
+
 renderSongs(allSongs.filter(song=>
 (song.title||"").toLowerCase().includes(q)||
 (song.artist||"").toLowerCase().includes(q)
 ));
 });
+
+/* LIVE LISTENERS */
+
+const listenerCount=document.getElementById("listenerCount");
+
+let listenerSession;
+
+function createListenerSession(){
+try{
+let id=sessionStorage.getItem("cnaizo_listener_session");
+
+if(!id){
+id=window.crypto?.randomUUID
+?window.crypto.randomUUID()
+:"listener-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+
+sessionStorage.setItem("cnaizo_listener_session",id);
+}
+
+return id;
+}catch(error){
+return "listener-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+}
+}
+
+listenerSession=createListenerSession();
+
+async function updateListener(){
+const now=new Date().toISOString();
+
+const {error}=await db
+.from("radio_live_listeners")
+.upsert({
+session_id:listenerSession,
+last_seen:now
+},{onConflict:"session_id"});
+
+if(error){
+console.error("Listener update:",error);
+}
+}
+
+async function refreshListenerCount(){
+const cutoff=new Date(Date.now()-45000).toISOString();
+
+const {count,error}=await db
+.from("radio_live_listeners")
+.select("*",{count:"exact",head:true})
+.gte("last_seen",cutoff);
+
+if(error){
+console.error("Listener count:",error);
+return;
+}
+
+listenerCount.textContent=count??0;
+}
+
+async function startListenerTracking(){
+await updateListener();
+await refreshListenerCount();
+
+setInterval(async()=>{
+await updateListener();
+await refreshListenerCount();
+},15000);
+}
+
+function removeListener(){
+db.from("radio_live_listeners")
+.delete()
+.eq("session_id",listenerSession)
+.then(()=>{});
+}
+
+window.addEventListener("pagehide",removeListener);
+
+startListenerTracking();
+
+/* SHIRIKI RADIO */
 
 const radioUrl="https://cnaizoradio-blip.github.io/C-NAIZO-RADIO/";
 const shareText="Sikiliza C NAIZO RADIO — Sauti inayounganisha watu.";
@@ -313,19 +423,23 @@ document.getElementById("facebookShare").href=
 
 document.getElementById("copyShare").addEventListener("click",async()=>{
 const msg=document.getElementById("shareMessage");
+
 try{
 await navigator.clipboard.writeText(radioUrl);
 msg.textContent="Link imenakiliwa.";
-}catch(e){
+}catch(error){
 msg.textContent="Nakili link hii: "+radioUrl;
 }
 });
+
+/* MAOMBI YA MATANGAZO */
 
 document.getElementById("adForm").addEventListener("submit",async function(e){
 e.preventDefault();
 
 const button=document.getElementById("adButton");
 const message=document.getElementById("formMessage");
+
 button.disabled=true;
 message.textContent="Inatuma ombi...";
 
@@ -350,7 +464,10 @@ button.disabled=false;
 }
 });
 
+/* ANZA MFUMO */
+
 loadMusic();
 </script>
+
 </body>
 </html>
